@@ -1,5 +1,7 @@
 # University Management API
 
+[![Tests](https://github.com/elias-lgtm/university-management-api/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/elias-lgtm/university-management-api/actions/workflows/tests.yml)
+
 A REST API for managing university students, courses, and enrollments. Built with FastAPI, SQLAlchemy, and SQLite.
 
 ## Features
@@ -27,6 +29,7 @@ A REST API for managing university students, courses, and enrollments. Built wit
 - Pydantic request and response validation
 - Uvicorn ASGI server
 - Pytest and HTTPX for API tests
+- GitHub Actions for continuous integration
 
 ## Setup
 
@@ -74,10 +77,12 @@ $env:DATABASE_URL = "sqlite:///C:/path/to/university.db"
 From the project directory:
 
 ```bash
-pytest -q
+python -m pytest -v
 ```
 
-The API tests use an in-memory SQLite database and do not use your regular project database.
+The API tests use an isolated in-memory SQLite database and do not initialize or modify the regular project database.
+
+GitHub Actions runs the test suite automatically on pushes to `main` and pull requests targeting `main`.
 
 ## Main endpoints
 
@@ -138,6 +143,9 @@ The project uses three relational tables: `Students`, `Courses`, and `Enrollment
 
 ```text
 university-management-api/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── app/
 │   ├── __init__.py
 │   ├── database.py
@@ -153,7 +161,7 @@ university-management-api/
 
 ## Scope
 
-This project provides core student, course, and enrollment management endpoints. It does not currently implement authentication, role-based access, grades, attendance, payments, or a frontend.
+This project provides core student, course, and enrollment management endpoints. It does not currently implement authentication, role-based access, grades, attendance, payments, or a frontend. It is a portfolio project and should not be used to store real student records without appropriate security and privacy controls.
 
 ## Author
 
